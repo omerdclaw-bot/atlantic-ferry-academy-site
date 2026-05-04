@@ -1,0 +1,527 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Atlantic Ferry Academy — A method for flying your own aircraft across the Atlantic</title>
+  <meta name="description" content="A working method for owner-flown North Atlantic crossings in light GA aircraft. Start with the free guide: 12 Mistakes That Sink GA Atlantic Crossings." />
+  <meta name="theme-color" content="#0a1929" />
+
+  <!-- Open Graph -->
+  <meta property="og:title" content="Atlantic Ferry Academy — Cross the Atlantic in your own aircraft, on a real method" />
+  <meta property="og:description" content="Free guide for owner-flown GA pilots planning a North Atlantic crossing: 12 Mistakes That Sink GA Atlantic Crossings." />
+  <meta property="og:type" content="website" />
+  <meta property="og:url" content="https://atlanticferryacademy.com/" />
+  <meta property="og:image" content="https://atlanticferryacademy.com/og-cover.jpg" />
+  <meta name="twitter:card" content="summary_large_image" />
+
+  <!-- Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Lora:ital,wght@0,500;0,600;0,700;1,500&display=swap" rel="stylesheet" />
+
+  <!-- Tailwind Play CDN (MVP only — replace with built CSS for production) -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            navy: {
+              900: '#0a1929',
+              800: '#0f2238',
+              700: '#15314f',
+            },
+            sky: { 500: '#0ea5e9' },
+            sand: { 500: '#f59e0b' },
+          },
+          fontFamily: {
+            sans: ['Inter', 'ui-sans-serif', 'system-ui', '-apple-system', 'Segoe UI', 'Roboto', 'sans-serif'],
+            serif: ['Lora', 'ui-serif', 'Georgia', 'serif'],
+          },
+        },
+      },
+    };
+  </script>
+
+  <style>
+    html { scroll-behavior: smooth; }
+    body { font-feature-settings: "ss01", "cv11"; -webkit-font-smoothing: antialiased; text-rendering: optimizeLegibility; }
+    .hero-grid {
+      background-image:
+        linear-gradient(180deg, rgba(10,25,41,0.85) 0%, rgba(10,25,41,0.92) 100%),
+        radial-gradient(ellipse at top, rgba(14,165,233,0.18), transparent 60%);
+    }
+    .placeholder-img {
+      background:
+        repeating-linear-gradient(45deg, rgba(255,255,255,0.04) 0 14px, rgba(255,255,255,0) 14px 28px),
+        linear-gradient(180deg, #0f2238 0%, #0a1929 100%);
+    }
+    details > summary { list-style: none; cursor: pointer; }
+    details > summary::-webkit-details-marker { display: none; }
+    details[open] .faq-icon { transform: rotate(45deg); }
+    .faq-icon { transition: transform 200ms ease; }
+  </style>
+</head>
+<body class="font-sans text-slate-800 bg-white antialiased">
+
+  <!-- Top bar -->
+  <header class="bg-navy-900 text-white">
+    <div class="max-w-6xl mx-auto px-5 sm:px-8 h-14 flex items-center justify-between">
+      <a href="#top" class="font-semibold tracking-tight text-base sm:text-lg">Atlantic Ferry Academy</a>
+      <nav class="hidden sm:flex items-center gap-7 text-sm text-slate-300">
+        <a href="#problem" class="hover:text-white">The problem</a>
+        <a href="#guide" class="hover:text-white">Free guide</a>
+        <a href="#course" class="hover:text-white">Course</a>
+        <a href="#about" class="hover:text-white">About</a>
+        <a href="#faq" class="hover:text-white">FAQ</a>
+      </nav>
+      <a href="#hero-form" class="text-sm font-medium bg-sky-500 hover:bg-sky-400 text-navy-900 rounded-md px-3 py-1.5">Get the guide</a>
+    </div>
+  </header>
+
+  <!-- HERO -->
+  <section id="top" class="hero-grid bg-navy-900 text-white">
+    <div class="max-w-6xl mx-auto px-5 sm:px-8 pt-16 sm:pt-24 pb-14 sm:pb-20 grid lg:grid-cols-12 gap-10 lg:gap-14 items-center">
+
+      <div class="lg:col-span-7">
+        <p class="uppercase tracking-[0.18em] text-xs sm:text-sm text-sky-500 font-medium mb-5">For owner-flown GA crossings</p>
+
+        <h1 class="font-serif font-semibold text-4xl sm:text-5xl lg:text-6xl leading-[1.08] tracking-tight">
+          Cross the Atlantic in your own aircraft, on a real method.
+        </h1>
+
+        <p class="mt-6 text-lg sm:text-xl text-slate-300 leading-relaxed max-w-2xl">
+          A field-tested system for pilots planning a North Atlantic crossing in a single or light twin — without hiring a $20K ferry pilot or improvising from forum threads.
+        </p>
+
+        <p class="mt-4 text-base text-sky-400 italic max-w-2xl">
+          Written by a captain who has flown a Cessna 172 across the Atlantic — and a Piper Chieftain on the same route, both single-handed.
+        </p>
+
+        <!-- Lead capture -->
+        <form id="hero-form" action="javascript:void(0)" onsubmit="handleSubscribe(event)" class="mt-9 max-w-xl">
+          <label for="hero-email" class="block text-sm text-slate-300 mb-2">
+            Get the free guide — <span class="text-white font-medium">12 Mistakes That Sink GA Atlantic Crossings</span>
+          </label>
+          <div class="flex flex-col sm:flex-row gap-3">
+            <input
+              id="hero-email"
+              type="email"
+              name="email"
+              required
+              autocomplete="email"
+              placeholder="you@example.com"
+              class="flex-1 rounded-md bg-white/10 border border-white/15 focus:border-sky-500 focus:bg-white/15 outline-none px-4 py-3 text-white placeholder:text-slate-400" />
+            <button type="submit"
+              class="rounded-md bg-sky-500 hover:bg-sky-400 text-navy-900 font-semibold px-5 py-3 whitespace-nowrap">
+              Send me the guide
+            </button>
+          </div>
+          <input type="text" name="first_name" placeholder="First name (optional)" autocomplete="given-name"
+            class="mt-3 w-full rounded-md bg-white/5 border border-white/10 focus:border-sky-500 outline-none px-4 py-2.5 text-white placeholder:text-slate-500 text-sm" />
+          <p class="mt-3 text-xs text-slate-400">PDF arrives in your inbox in under a minute. One email per week, max. Unsubscribe anytime.</p>
+        </form>
+      </div>
+
+      <!-- Hero image placeholder -->
+      <div class="lg:col-span-5">
+        <figure>
+          <div class="placeholder-img aspect-[4/3] rounded-lg border border-white/10 flex items-center justify-center">
+            <span class="text-slate-400 text-sm tracking-wide">[ Hero image ]</span>
+          </div>
+          <figcaption class="mt-3 text-xs text-slate-400 italic">
+            Image: cockpit over North Atlantic, Omer's photo
+          </figcaption>
+        </figure>
+      </div>
+    </div>
+  </section>
+
+  <!-- THE PROBLEM -->
+  <section id="problem" class="bg-white">
+    <div class="max-w-3xl mx-auto px-5 sm:px-8 py-20 sm:py-24">
+      <p class="uppercase tracking-[0.18em] text-xs sm:text-sm text-sky-500 font-medium mb-4">The problem</p>
+      <h2 class="font-serif text-3xl sm:text-4xl text-navy-900 leading-tight tracking-tight">
+        Owner-flown crossings are growing. The knowledge isn't keeping up.
+      </h2>
+
+      <div class="prose prose-slate max-w-none mt-8 space-y-6 text-[17px] leading-[1.75]">
+        <p>
+          Every year more owners buy aircraft in the United States and want to fly them home themselves. The
+          machines are capable. The pilots are usually capable. The crossing, as a project, is rarely treated
+          like one.
+        </p>
+        <p>
+          Today the choices are narrow. Hire a professional ferry pilot at twenty thousand dollars and up,
+          and watch from the right seat. Or do it alone with whatever you can stitch together from forum
+          posts, a borrowed survival kit, and one or two YouTube videos that skip the paperwork.
+        </p>
+        <p>
+          Both paths leave the same gap. Nobody hands you a real method — the routing logic, the weather
+          decision rules, the permits in order, the survival posture, the equipment list checked against the
+          actual regulator, the go/no-go questions you ask yourself at 0500 in Goose Bay.
+        </p>
+        <p>
+          That gap is what this project exists to close. Start with the free guide. If the course makes sense
+          when it ships, you'll already be on the list.
+        </p>
+      </div>
+    </div>
+  </section>
+
+  <!-- WHO THIS IS FOR -->
+  <section class="bg-slate-50 border-y border-slate-200">
+    <div class="max-w-6xl mx-auto px-5 sm:px-8 py-20 sm:py-24">
+      <div class="max-w-2xl">
+        <p class="uppercase tracking-[0.18em] text-xs sm:text-sm text-sky-500 font-medium mb-4">Who this is for</p>
+        <h2 class="font-serif text-3xl sm:text-4xl text-navy-900 leading-tight tracking-tight">
+          Three pilots, one crossing.
+        </h2>
+        <p class="mt-4 text-slate-600 text-lg leading-relaxed">
+          Different reasons. Same need: a serious, end-to-end method written by someone who has actually done it.
+        </p>
+      </div>
+
+      <div class="mt-12 grid md:grid-cols-3 gap-6">
+        <div class="bg-white rounded-lg border border-slate-200 p-7">
+          <div class="w-10 h-10 rounded-md bg-navy-900 text-sky-500 font-serif font-semibold text-lg flex items-center justify-center">01</div>
+          <h3 class="mt-5 font-semibold text-navy-900 text-lg">The new owner</h3>
+          <p class="mt-3 text-slate-600 leading-relaxed text-[15px]">
+            You closed on an aircraft in Florida or Texas and need to get it to Europe, the Middle East,
+            or home. You want to fly it yourself, properly, without learning by accident.
+          </p>
+        </div>
+
+        <div class="bg-white rounded-lg border border-slate-200 p-7">
+          <div class="w-10 h-10 rounded-md bg-navy-900 text-sky-500 font-serif font-semibold text-lg flex items-center justify-center">02</div>
+          <h3 class="mt-5 font-semibold text-navy-900 text-lg">The pilot building toward more</h3>
+          <p class="mt-3 text-slate-600 leading-relaxed text-[15px]">
+            Commercial, instructor, or serious private — you want oceanic experience that opens
+            doors, and you want to add it to your logbook on your terms, not on someone else's payroll.
+          </p>
+        </div>
+
+        <div class="bg-white rounded-lg border border-slate-200 p-7">
+          <div class="w-10 h-10 rounded-md bg-navy-900 text-sky-500 font-serif font-semibold text-lg flex items-center justify-center">03</div>
+          <h3 class="mt-5 font-semibold text-navy-900 text-lg">The professional adding a line</h3>
+          <p class="mt-3 text-slate-600 leading-relaxed text-[15px]">
+            You already fly for a living. You want to bring a structured ferry capability to your
+            clients, your school, or your own logbook — without rebuilding the playbook from scratch.
+          </p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- WHAT'S INSIDE THE FREE GUIDE -->
+  <section id="guide" class="bg-white">
+    <div class="max-w-6xl mx-auto px-5 sm:px-8 py-20 sm:py-24">
+      <div class="grid lg:grid-cols-12 gap-10 lg:gap-16">
+        <div class="lg:col-span-5">
+          <p class="uppercase tracking-[0.18em] text-xs sm:text-sm text-sky-500 font-medium mb-4">The free guide</p>
+          <h2 class="font-serif text-3xl sm:text-4xl text-navy-900 leading-tight tracking-tight">
+            12 Mistakes That Sink GA Atlantic Crossings.
+          </h2>
+          <p class="mt-5 text-slate-600 text-[17px] leading-relaxed">
+            One PDF. The twelve specific failures that show up again and again in owner-flown crossings —
+            from preflight planning months out to the final leg into a European field. Each one with the
+            symptom, the root cause, and the rule that prevents it.
+          </p>
+
+          <a href="#hero-form"
+            class="mt-7 inline-flex items-center gap-2 rounded-md bg-navy-900 hover:bg-navy-800 text-white font-medium px-5 py-3">
+            Get the guide
+            <span aria-hidden="true">&rarr;</span>
+          </a>
+          <p class="mt-3 text-xs text-slate-500">Free. PDF. No credit card.</p>
+        </div>
+
+        <div class="lg:col-span-7">
+          <ol class="grid sm:grid-cols-2 gap-x-8 gap-y-4 text-[15px] text-slate-700 leading-relaxed list-decimal list-inside marker:text-sky-500 marker:font-semibold">
+            <li>Treating the crossing as a long flight instead of a project.</li>
+            <li>Routing by tradition instead of by current weather windows.</li>
+            <li>Underestimating fuel reserve at the worst possible alternate.</li>
+            <li>Buying a ferry tank without a written defueling and weight plan.</li>
+            <li>Showing up at Goose Bay or Reykjavik missing one permit.</li>
+            <li>Survival equipment chosen for the regulator, not the water.</li>
+            <li>HF and SATCOM left as "we'll figure it out on the day".</li>
+            <li>No personal weather minimums written down before departure.</li>
+            <li>Skipping the formal go/no-go review at each leg.</li>
+            <li>Letting fatigue compound across the longest legs of your life.</li>
+            <li>Insurance bound on assumptions the underwriter never agreed to.</li>
+            <li>No plan for what happens if the aircraft stays the night unexpectedly.</li>
+          </ol>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- THE COURSE -->
+  <section id="course" class="bg-navy-900 text-white">
+    <div class="max-w-6xl mx-auto px-5 sm:px-8 py-20 sm:py-24 grid lg:grid-cols-12 gap-12 items-start">
+
+      <div class="lg:col-span-7">
+        <p class="uppercase tracking-[0.18em] text-xs sm:text-sm text-sand-500 font-medium mb-4">Coming soon</p>
+        <h2 class="font-serif text-3xl sm:text-4xl leading-tight tracking-tight">
+          Ferry Crossing OS — the full method, on video.
+        </h2>
+        <p class="mt-5 text-slate-300 text-[17px] leading-relaxed max-w-2xl">
+          Eight to fifteen hours of structured video, a working planning workbook, and a small
+          community of pilots actually doing crossings. Built around the same method the guide
+          previews — expanded into the operational detail you'd want before launching from
+          St. John's.
+        </p>
+
+        <ul class="mt-8 space-y-3 text-slate-200 text-[15px]">
+          <li class="flex gap-3"><span class="text-sky-500 mt-1">&#9656;</span> 8–15 hours of focused video, broken into briefable modules.</li>
+          <li class="flex gap-3"><span class="text-sky-500 mt-1">&#9656;</span> A printable planning workbook you actually use on the trip.</li>
+          <li class="flex gap-3"><span class="text-sky-500 mt-1">&#9656;</span> A small community of pilots planning, training, and debriefing crossings.</li>
+          <li class="flex gap-3"><span class="text-sky-500 mt-1">&#9656;</span> Launch price: $297. Waitlist members get launch pricing first.</li>
+          <li class="flex gap-3"><span class="text-sky-500 mt-1">&#9656;</span> Target launch: Q3 2026.</li>
+        </ul>
+      </div>
+
+      <aside class="lg:col-span-5 bg-navy-800 border border-white/10 rounded-lg p-7">
+        <h3 class="font-semibold text-white text-lg">How to get on the waitlist</h3>
+        <ol class="mt-5 space-y-4 text-slate-300 text-[15px] leading-relaxed list-decimal list-inside marker:text-sky-500 marker:font-semibold">
+          <li>Get the free guide using the form above.</li>
+          <li>You're automatically on the launch waitlist — no second form.</li>
+          <li>When the course opens, waitlist gets first access and launch pricing.</li>
+        </ol>
+        <a href="#hero-form"
+          class="mt-7 inline-flex w-full justify-center items-center gap-2 rounded-md bg-sky-500 hover:bg-sky-400 text-navy-900 font-semibold px-5 py-3">
+          Get the guide &amp; join the waitlist
+        </a>
+        <p class="mt-3 text-xs text-slate-400 text-center">No charge. No surprise enrollment.</p>
+      </aside>
+
+    </div>
+  </section>
+
+  <!-- ABOUT -->
+  <section id="about" class="bg-white">
+    <div class="max-w-5xl mx-auto px-5 sm:px-8 py-20 sm:py-24 grid md:grid-cols-12 gap-10 items-start">
+
+      <div class="md:col-span-4">
+        <div class="placeholder-img aspect-square rounded-lg border border-slate-200 flex items-center justify-center bg-slate-100">
+          <span class="text-slate-500 text-sm tracking-wide">[ Headshot ]</span>
+        </div>
+        <p class="mt-3 text-xs text-slate-500 italic">Image: founder headshot</p>
+      </div>
+
+      <div class="md:col-span-8">
+        <p class="uppercase tracking-[0.18em] text-xs sm:text-sm text-sky-500 font-medium mb-4">About</p>
+        <h2 class="font-serif text-3xl sm:text-4xl text-navy-900 leading-tight tracking-tight">
+          Two crossings. One in a Cessna 172.
+        </h2>
+
+        <p class="mt-6 text-slate-700 text-[17px] leading-[1.75]">
+          I'm <strong>Omer Dahan</strong>, an ATPL captain and active ferry pilot. I have flown my own
+          North Atlantic crossings twice — first in a single-engine Cessna 172 from California to Israel,
+          and again in a Piper Chieftain from the United States to Israel. The first one taught me what
+          works. The second one taught me what almost killed me, and what I do differently now.
+        </p>
+
+        <p class="mt-5 text-slate-700 text-[17px] leading-[1.75]">
+          I also examine UAV pilots for the Israeli civil aviation authority, investigate aircraft
+          accidents professionally, and continue to ferry aircraft across the Atlantic when owners hire me.
+          The method on this site is what I built for myself, refined over both crossings, and continue
+          to update each time I cross.
+        </p>
+
+        <ul class="mt-7 grid sm:grid-cols-2 gap-x-8 gap-y-2 text-[15px] text-slate-700">
+          <li class="flex gap-2"><span class="text-sky-500">&#10003;</span> ATPL — Airline Transport Pilot License</li>
+          <li class="flex gap-2"><span class="text-sky-500">&#10003;</span> Single &amp; multi-engine piston</li>
+          <li class="flex gap-2"><span class="text-sky-500">&#10003;</span> Turboprop &amp; jet rated</li>
+          <li class="flex gap-2"><span class="text-sky-500">&#10003;</span> Tailwheel &amp; ultralight</li>
+          <li class="flex gap-2"><span class="text-sky-500">&#10003;</span> UAV examiner — Israeli CAA</li>
+          <li class="flex gap-2"><span class="text-sky-500">&#10003;</span> Air accident investigator</li>
+          <li class="flex gap-2"><span class="text-sky-500">&#10003;</span> Active ferry pilot</li>
+          <li class="flex gap-2"><span class="text-sky-500">&#10003;</span> 2 personal Atlantic crossings</li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <!-- FAQ -->
+  <section id="faq" class="bg-slate-50 border-y border-slate-200">
+    <div class="max-w-3xl mx-auto px-5 sm:px-8 py-20 sm:py-24">
+      <p class="uppercase tracking-[0.18em] text-xs sm:text-sm text-sky-500 font-medium mb-4">FAQ</p>
+      <h2 class="font-serif text-3xl sm:text-4xl text-navy-900 leading-tight tracking-tight">
+        Straight answers.
+      </h2>
+
+      <div class="mt-10 divide-y divide-slate-200 border-y border-slate-200">
+
+        <details class="py-5 group">
+          <summary class="flex items-start justify-between gap-6">
+            <span class="font-semibold text-navy-900 text-[17px]">Is this for low-time pilots?</span>
+            <span class="faq-icon text-sky-500 text-2xl leading-none mt-1">+</span>
+          </summary>
+          <p class="mt-3 text-slate-700 leading-relaxed text-[15px]">
+            No. The material assumes you already hold an instrument rating, are current, and are
+            comfortable single-pilot IFR over long legs. If you're not there yet, the guide will
+            still be useful as a planning reference — but the crossing itself is not a
+            time-building exercise.
+          </p>
+        </details>
+
+        <details class="py-5">
+          <summary class="flex items-start justify-between gap-6">
+            <span class="font-semibold text-navy-900 text-[17px]">I already have an ATP. Why do I need this?</span>
+            <span class="faq-icon text-sky-500 text-2xl leading-none mt-1">+</span>
+          </summary>
+          <p class="mt-3 text-slate-700 leading-relaxed text-[15px]">
+            ATP teaches you to fly. It does not teach you to plan an owner-flown North Atlantic
+            crossing in a piston single. The decisions that sink these flights are project-level
+            decisions — routing, equipment, permits, survival — not stick-and-rudder. That's
+            what the method covers.
+          </p>
+        </details>
+
+        <details class="py-5">
+          <summary class="flex items-start justify-between gap-6">
+            <span class="font-semibold text-navy-900 text-[17px]">Will this cover the Pacific or other oceanic crossings?</span>
+            <span class="faq-icon text-sky-500 text-2xl leading-none mt-1">+</span>
+          </summary>
+          <p class="mt-3 text-slate-700 leading-relaxed text-[15px]">
+            The first guide and the first course are focused on the North Atlantic. Many of the
+            principles transfer — fuel logic, survival posture, permit discipline — but specific
+            routing, communications, and infrastructure differ. Pacific and southern routes are on
+            the roadmap, not in the first release.
+          </p>
+        </details>
+
+        <details class="py-5">
+          <summary class="flex items-start justify-between gap-6">
+            <span class="font-semibold text-navy-900 text-[17px]">When does the course launch?</span>
+            <span class="faq-icon text-sky-500 text-2xl leading-none mt-1">+</span>
+          </summary>
+          <p class="mt-3 text-slate-700 leading-relaxed text-[15px]">
+            Target is Q3 2026. Waitlist members hear first, get launch pricing, and can opt out
+            at any point. If the date moves, you'll know before anyone else does.
+          </p>
+        </details>
+
+        <details class="py-5">
+          <summary class="flex items-start justify-between gap-6">
+            <span class="font-semibold text-navy-900 text-[17px]">What's the refund policy?</span>
+            <span class="faq-icon text-sky-500 text-2xl leading-none mt-1">+</span>
+          </summary>
+          <p class="mt-3 text-slate-700 leading-relaxed text-[15px]">
+            Once the course launches: 30-day, no-questions refund on the full price. If the
+            material doesn't earn its place in your planning, you get your money back. The free
+            guide is, well, free — no policy needed.
+          </p>
+        </details>
+
+        <details class="py-5">
+          <summary class="flex items-start justify-between gap-6">
+            <span class="font-semibold text-navy-900 text-[17px]">Is the guide really free?</span>
+            <span class="faq-icon text-sky-500 text-2xl leading-none mt-1">+</span>
+          </summary>
+          <p class="mt-3 text-slate-700 leading-relaxed text-[15px]">
+            Yes. No card, no trial, no upsell at the door. You give an email; you get the PDF.
+            The course is the paid product, and only when it's ready.
+          </p>
+        </details>
+
+        <details class="py-5">
+          <summary class="flex items-start justify-between gap-6">
+            <span class="font-semibold text-navy-900 text-[17px]">Will you spam me?</span>
+            <span class="faq-icon text-sky-500 text-2xl leading-none mt-1">+</span>
+          </summary>
+          <p class="mt-3 text-slate-700 leading-relaxed text-[15px]">
+            One email per week, maximum, and most weeks fewer. Each one has a clear unsubscribe
+            link. Your address is not sold, traded, or shared with sponsors.
+          </p>
+        </details>
+
+        <details class="py-5">
+          <summary class="flex items-start justify-between gap-6">
+            <span class="font-semibold text-navy-900 text-[17px]">Do you offer 1:1 consulting?</span>
+            <span class="faq-icon text-sky-500 text-2xl leading-none mt-1">+</span>
+          </summary>
+          <p class="mt-3 text-slate-700 leading-relaxed text-[15px]">
+            Limited capacity, by referral, after the course launches. The guide and the course
+            are designed to do most of the work without a phone call. If you still need direct
+            help after that, write in and we'll see whether a call makes sense.
+          </p>
+        </details>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- FINAL CTA -->
+  <section class="bg-navy-900 text-white">
+    <div class="max-w-3xl mx-auto px-5 sm:px-8 py-20 sm:py-24 text-center">
+      <h2 class="font-serif text-3xl sm:text-4xl leading-tight tracking-tight">
+        Your crossing starts months before takeoff.
+      </h2>
+      <p class="mt-5 text-slate-300 text-lg leading-relaxed">
+        Start it with the twelve mistakes you don't want to make.
+      </p>
+
+      <form action="javascript:void(0)" onsubmit="handleSubscribe(event)" class="mt-9 max-w-xl mx-auto text-left">
+        <label for="footer-email" class="sr-only">Email</label>
+        <div class="flex flex-col sm:flex-row gap-3">
+          <input
+            id="footer-email"
+            type="email"
+            name="email"
+            required
+            autocomplete="email"
+            placeholder="you@example.com"
+            class="flex-1 rounded-md bg-white/10 border border-white/15 focus:border-sky-500 focus:bg-white/15 outline-none px-4 py-3 text-white placeholder:text-slate-400" />
+          <button type="submit"
+            class="rounded-md bg-sky-500 hover:bg-sky-400 text-navy-900 font-semibold px-5 py-3 whitespace-nowrap">
+            Send me the guide
+          </button>
+        </div>
+        <p class="mt-3 text-xs text-slate-400">Free PDF. One email per week, max. Unsubscribe anytime.</p>
+      </form>
+    </div>
+  </section>
+
+  <!-- FOOTER -->
+  <footer class="bg-navy-900 border-t border-white/10 text-slate-400">
+    <div class="max-w-6xl mx-auto px-5 sm:px-8 py-10 flex flex-col sm:flex-row gap-6 sm:items-center sm:justify-between text-sm">
+      <div>
+        <p class="text-white font-semibold">Atlantic Ferry Academy</p>
+        <p class="mt-1 text-slate-500">A method for owner-flown Atlantic crossings.</p>
+      </div>
+      <nav class="flex flex-wrap gap-x-6 gap-y-2">
+        <a href="/privacy" class="hover:text-white">Privacy</a>
+        <a href="/terms" class="hover:text-white">Terms</a>
+        <a href="mailto:hello@atlanticferryacademy.com" class="hover:text-white">Contact</a>
+      </nav>
+      <p class="text-slate-500">&copy; <span id="y">2026</span> Atlantic Ferry Academy. All rights reserved.</p>
+    </div>
+  </footer>
+
+  <script>
+    document.getElementById('y').textContent = new Date().getFullYear();
+
+    function handleSubscribe(event) {
+      event.preventDefault();
+      const form = event.target;
+      const email = form.querySelector('input[type=email]').value.trim();
+      const firstName = (form.querySelector('input[name=first_name]') || {}).value || '';
+      if (!email) return false;
+      const subject = encodeURIComponent('Atlantic Ferry Academy — guide request');
+      const body = encodeURIComponent(
+        `Please send the "12 Mistakes That Sink GA Atlantic Crossings" guide.\n\nEmail: ${email}\nName: ${firstName}\n`
+      );
+      window.location.href = `mailto:omerdclaw@gmail.com?subject=${subject}&body=${body}`;
+      const note = document.createElement('p');
+      note.className = 'mt-4 text-sm text-emerald-400';
+      note.textContent = 'Your email app should open. Send the message and the guide will arrive within 24 hours.';
+      form.appendChild(note);
+      form.querySelector('button[type=submit]').disabled = true;
+      return false;
+    }
+  </script>
+</body>
+</html>
